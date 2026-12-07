@@ -45,9 +45,9 @@ Las guías no dibujan ni tocan hardware. Reciben el peso con su hora, órdenes c
 
 1. **Módulos puros** (hecho): protocolos, caudal, vertidos, TDS, consejo y red del gusto, con su autotest.
 2. **Las guías** de pour-over, espresso y AeroPress, separadas de la pantalla (hecho): pasos, tara en capas, vasos recordados, retención, puntos de no retorno y protecciones. El OLED tiene que seguir viéndose igual; se comprueba con los guiones de báscula simulada (`=`, `+`, `*`, `>`, `.`, `:`).
-3. **El panel sobre el núcleo:** primero el pour-over, luego el espresso y la AeroPress.
-4. **La temperatura:** el núcleo recibe "temperatura, hora, sonda bien o mal" y la guarda en cada café y en su curva. En el panel la mide la PT100 del coprocesador; en el OLED, la PT100 de su próxima revisión de hardware. También el control de batería.
-5. **El driver BLE de la báscula**, unificado con el del panel.
+3. **El panel sobre el núcleo** (empezado: el panel compila con el núcleo; faltan las pantallas de las guías, con la placa): primero el pour-over, luego el espresso y la AeroPress. Detalle en [`docs/PANEL.md`](./docs/PANEL.md).
+4. **La temperatura** (hecho en el núcleo: `temperature` y `power`; el OLED ya usa la batería; falta conectar la sonda): el núcleo recibe "temperatura, hora, sonda bien o mal" y la guarda en cada café y en su curva. En el panel la mide la PT100 del coprocesador; en el OLED, la PT100 de su próxima revisión de hardware. También el control de batería.
+5. **El driver BLE de la báscula**, unificado con el del panel (empezado: el decodificador de la Dot es el del núcleo en los dos; la conexión, con las dos placas).
 
 En el panel, el historial y la red neuronal irán al coprocesador (8 MB de PSRAM), y la pantalla quedará solo con el tiempo real.
 
