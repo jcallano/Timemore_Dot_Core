@@ -27,6 +27,8 @@ Los dos hacen lo mismo y solo cambia cómo lo muestran. Lo que no depende de la 
 | `taste_model` | Red neuronal 6-8-2 del gusto (ESP-DSP) |
 | `pour_guide` | Pour-over guiado: pasos con el encoder, tara en capas, arranque con el primer chorro, vertidos y toques, deshacer, yield y puntos de no retorno. El firmware es su anfitrión (`PourGuideHost`) |
 | `esp_guide` | Espresso y AeroPress guiados: vasos recordados, retención, puck, taza y shot; agua, infusión, prensado y bebida. Anfitrión: `EspGuideHost` |
+| `power` | Batería (tensión de la celda -> %, filtro, carga, corte) y política de reposo |
+| `temperature` | Temperatura del agua: PT100 (Callendar-Van Dusen, código del MAX31865), filtro con rechazo de picos, estado de la sonda, estadísticas de la preparación y aviso fuera de rango |
 | `selftest` | Autotest de todos los módulos, las guías con anfitriones simulados (despistes incluidos) |
 
 ## Las guías y su anfitrión
