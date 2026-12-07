@@ -25,7 +25,13 @@ Los dos hacen lo mismo y solo cambia cómo lo muestran. Lo que no depende de la 
 | `tds_sampler` | Muestreo del TDS que espera a que la temperatura se estabilice y detecta la evaporación |
 | `brew_advisor` | Gráfico de control y sugerencia (molienda, ratio, bloom o temperatura) |
 | `taste_model` | Red neuronal 6-8-2 del gusto (ESP-DSP) |
-| `selftest` | Autotest de todos los módulos |
+| `pour_guide` | Pour-over guiado: pasos con el encoder, tara en capas, arranque con el primer chorro, vertidos y toques, deshacer, yield y puntos de no retorno. El firmware es su anfitrión (`PourGuideHost`) |
+| `esp_guide` | Espresso y AeroPress guiados: vasos recordados, retención, puck, taza y shot; agua, infusión, prensado y bebida. Anfitrión: `EspGuideHost` |
+| `selftest` | Autotest de todos los módulos, las guías con anfitriones simulados (despistes incluidos) |
+
+## Las guías y su anfitrión
+
+Las guías no dibujan ni tocan hardware. Reciben el peso con su hora, órdenes con significado (siguiente, anterior, tara) y el tiempo, y piden al firmware lo que necesitan por un interfaz (`PourGuideHost`, `EspGuideHost`): la báscula y la tara, el cronómetro, la traza, guardar el café, el shot. Su estado (`state()`) es lo que dibuja cada pantalla, y los avisos van como códigos (`GUIDE_NOTICE_*`, `ESPG_NOTICE_*`): cada pantalla pone sus textos. La receta la edita el firmware y se la pasa a la guía (`setRecipe`).
 
 ## Cómo se usa
 
@@ -35,8 +41,8 @@ Los dos hacen lo mismo y solo cambia cómo lo muestran. Lo que no depende de la 
 
 ## Plan
 
-1. **Módulos puros** (este primer paso): protocolos, caudal, vertidos, TDS, consejo y red del gusto, con su autotest.
-2. **Las guías** de pour-over, espresso y AeroPress, separadas de la pantalla: pasos, tara en capas, vasos recordados, retención, puntos de no retorno y protecciones. El OLED tiene que seguir viéndose igual; se comprueba con los guiones de báscula simulada (`=`, `+`, `*`, `>`, `.`, `:`).
+1. **Módulos puros** (hecho): protocolos, caudal, vertidos, TDS, consejo y red del gusto, con su autotest.
+2. **Las guías** de pour-over, espresso y AeroPress, separadas de la pantalla (hecho): pasos, tara en capas, vasos recordados, retención, puntos de no retorno y protecciones. El OLED tiene que seguir viéndose igual; se comprueba con los guiones de báscula simulada (`=`, `+`, `*`, `>`, `.`, `:`).
 3. **El panel sobre el núcleo:** primero el pour-over, luego el espresso y la AeroPress.
 4. **La temperatura:** el núcleo recibe "temperatura, hora, sonda bien o mal" y la guarda en cada café y en su curva. En el panel la mide la PT100 del coprocesador; en el OLED, la PT100 de su próxima revisión de hardware. También el control de batería.
 5. **El driver BLE de la báscula**, unificado con el del panel.
