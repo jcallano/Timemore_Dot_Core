@@ -41,6 +41,13 @@ Una pantalla por paso, con el mismo estado (`state()`) que el OLED pero con espa
 
 Hay que pasar el comprobador de recortes del panel (`C`) en cada pantalla nueva **[placa]**.
 
+## El coprocesador (hecho sin la placa montada)
+
+- **Protocolo** `copro_protocol` en el núcleo, con su autotest (15 pruebas). Detalle en el panel: `docs/I2C_PROTOCOL.md`.
+- **Firmware del coprocesador** en el panel (`firmware/copro`), con su copia del núcleo: encoders por PCNT, pulsadores por interrupción, MAX31865 en su tarea, zumbador con los patrones del núcleo y esclavo I2C en 0x42. Compila; falta probarlo **[placa]**.
+- **Panel:** `copro_link.cpp` lee el coprocesador en una tarea del núcleo 0; los encoders mueven la guía (Acción: girar = SIGUE/ATRÁS, clic = TARA; Ajustes: pulsación larga = menú), la temperatura pasa por `TempTracker` a `lbl_temp` y el aviso de la guía (`flash()`) pita. Sin coprocesador no hace nada: probado en la placa (autotest 159/0, 0 kpx en reposo, `C` sin problemas).
+- Falta: probarlo cableado (latencia de la lectura con el reloj estirado, encoders a través del enlace, sonda en agua), y después el almacenamiento (historial y trazas, órdenes 0x10-0x1F) y el WiFi.
+
 ## Paso 4: la temperatura
 
 En el núcleo: `core::TempTracker` (PT100, filtro, estado de la sonda, estadísticas de la preparación, fuera de rango) y `core::Battery` / `core::SleepPolicy`. El OLED ya usa la batería y el reposo del núcleo.

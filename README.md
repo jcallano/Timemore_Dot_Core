@@ -29,6 +29,7 @@ Los dos hacen lo mismo y solo cambia cómo lo muestran. Lo que no depende de la 
 | `esp_guide` | Espresso y AeroPress guiados: vasos recordados, retención, puck, taza y shot; agua, infusión, prensado y bebida. Anfitrión: `EspGuideHost` |
 | `power` | Batería (tensión de la celda -> %, filtro, carga, corte) y política de reposo |
 | `temperature` | Temperatura del agua: PT100 (Callendar-Van Dusen, código del MAX31865), filtro con rechazo de picos, estado de la sonda, estadísticas de la preparación y aviso fuera de rango |
+| `copro_protocol` | Enlace I2C del panel con su coprocesador: bloque de estado con CRC (encoders como contadores, PT100), órdenes (zumbador, ajustes), patrones de pitido y el paso de contadores a sucesos |
 | `selftest` | Autotest de todos los módulos, las guías con anfitriones simulados (despistes incluidos) |
 
 ## Las guías y su anfitrión
