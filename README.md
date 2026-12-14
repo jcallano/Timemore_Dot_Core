@@ -3,7 +3,7 @@
 Núcleo común de los dos displays para básculas de café:
 
 - **[Timemore_Dot_OLED](https://github.com/jcallano/Timemore_Dot_OLED):** OLED de 2,42" y un encoder.
-- **Timemore_Dot_Panel:** pantalla táctil de 7" con coprocesador (temperatura PT100, WiFi y almacenamiento).
+- **[Timemore_Dot_Panel](https://github.com/jcallano/Timemore_Dot_Panel):** pantalla táctil de 7" con coprocesador (temperatura PT100, WiFi y almacenamiento).
 
 Los dos hacen lo mismo y solo cambia cómo lo muestran. Lo que no depende de la pantalla ni del hardware vive aquí, una sola vez.
 
